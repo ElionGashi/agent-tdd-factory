@@ -1,0 +1,52 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="card">
+  <h2>Spec</h2>
+
+  <label>
+    Preset
+    <select formControlName="presetId" (change)="onPresetChange($event)" data-testid="preset">
+      @for (preset of presets(); track preset.id) {
+        <option [value]="preset.id">{{ preset.title }}</option>
+      }
+    </select>
+  </label>
+
+  @if (presetOnly()) {
+    <p class="hint">Offline demo: the agent's moves are a recorded script, but the quality gate and the tests run for real. Set <code>ANTHROPIC_API_KEY</code> to write your own spec.</p>
+  }
+
+  <label>
+    Function name
+    <input formControlName="functionName" data-testid="functionName" />
+  </label>
+
+  <label>
+    Signature
+    <input formControlName="signature" class="mono" data-testid="signature" />
+  </label>
+
+  <label>
+    Description
+    <textarea formControlName="description" rows="2"></textarea>
+  </label>
+
+  <fieldset>
+    <legend>Acceptance criteria <span class="hint">(each needs a test)</span></legend>
+    <ol formArrayName="criteria">
+      @for (control of criteria.controls; track control; let i = $index) {
+        <li>
+          <input [formControlName]="i" [attr.aria-label]="'Criterion ' + (i + 1)" />
+          @if (!presetOnly()) {
+            <button type="button" class="icon" (click)="removeCriterion(i)" [attr.aria-label]="'Remove criterion ' + (i + 1)">×</button>
+          }
+        </li>
+      }
+    </ol>
+    @if (!presetOnly()) {
+      <button type="button" class="secondary" (click)="addCriterion()" [disabled]="criteria.length >= 10">Add criterion</button>
+    }
+  </fieldset>
+
+  <button type="submit" class="primary" [disabled]="!canSubmit()" data-testid="submit">
+    {{ busy() ? 'Agent running…' : 'Run the agent' }}
+  </button>
+</form>

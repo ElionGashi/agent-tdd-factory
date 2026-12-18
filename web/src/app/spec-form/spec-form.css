@@ -1,0 +1,56 @@
+form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem 0.8rem;
+  margin: 0;
+}
+
+legend {
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 0 0.3rem;
+}
+
+ol {
+  margin: 0 0 0.6rem;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+li {
+  display: flex;
+  gap: 0.4rem;
+}
+
+li input {
+  flex: 1;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.icon {
+  width: 2rem;
+  flex: none;
+}

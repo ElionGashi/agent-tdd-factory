@@ -1,0 +1,69 @@
+@let state = run();
+
+<section class="card">
+  <header class="status">
+    <span class="badge" [class]="state.status" data-testid="status">{{ statusLabel() }}</span>
+    @if (state.mode) {
+      <span class="muted">mode: {{ state.mode }}</span>
+    }
+  </header>
+
+  @if (state.status !== 'idle') {
+    <dl class="stats">
+      <div><dt>Model turns</dt><dd>{{ state.turns }}</dd></div>
+      <div><dt>Test runs</dt><dd data-testid="test-runs">{{ state.testRuns.length }}</dd></div>
+      <div><dt>Tokens in / out</dt><dd>{{ state.tokens.input | number }} / {{ state.tokens.output | number }}</dd></div>
+      @if (lastRun(); as last) {
+        <div><dt>Last run</dt><dd>{{ last.passed }} passed, {{ last.failed }} failed</dd></div>
+      }
+    </dl>
+
+    @if (state.testRuns.length) {
+      <h3>Test runs</h3>
+      <ul class="runs">
+        @for (testRun of state.testRuns; track testRun.attempt) {
+          <li>
+            <span class="muted">#{{ testRun.attempt }}</span>
+            <span class="bar" role="img" [attr.aria-label]="testRun.passed + ' passed, ' + testRun.failed + ' failed'">
+              <span class="pass" [style.width.%]="passRatio(testRun.passed, testRun.failed)"></span>
+            </span>
+            <span>{{ testRun.passed }}/{{ testRun.passed + testRun.failed }}</span>
+            <span class="muted">{{ testRun.durationMs }} ms</span>
+          </li>
+        }
+      </ul>
+      @if (lastRun(); as last) {
+        @if (last.failed > 0) {
+          <details>
+            <summary>Failure output fed back to the agent (run {{ last.attempt }})</summary>
+            <pre>{{ last.output }}</pre>
+          </details>
+        }
+      }
+    }
+
+    <h3>Timeline</h3>
+    <ol class="timeline" data-testid="timeline">
+      @for (item of state.timeline; track $index) {
+        <li [class]="item.tone">
+          <time>{{ item.at | date: 'HH:mm:ss' }}</time>
+          <strong>{{ item.label }}</strong>
+          <span>{{ item.text }}</span>
+        </li>
+      }
+    </ol>
+  }
+</section>
+
+@if (state.tests || state.implementation) {
+  <section class="code-grid">
+    <article class="card">
+      <h3>impl.test.ts @if (state.tests) { <span class="muted">v{{ state.tests.version }} · frozen after run 1</span> }</h3>
+      <pre class="code">{{ state.tests?.code ?? '…' }}</pre>
+    </article>
+    <article class="card">
+      <h3>impl.ts @if (state.implementation) { <span class="muted">v{{ state.implementation.version }}</span> }</h3>
+      <pre class="code">{{ state.implementation?.code ?? '…' }}</pre>
+    </article>
+  </section>
+}
