@@ -1,0 +1,14 @@
+{
+  "name": "agent-tdd-factory",
+  "private": true,
+  "description": "An AI agent that writes the tests first, then the code, and fixes the code until the tests pass. Angular dashboard + Node/TypeScript agent.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "setup": "npm ci --prefix server && npm ci --prefix web",
+    "build": "npm run build --prefix web",
+    "start": "npm run build && npm start --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:web": "npm start --prefix web",
+    "test": "npm run typecheck --prefix server && npm test --prefix server && npm test --prefix web -- --watch=false"
+  }
+}
